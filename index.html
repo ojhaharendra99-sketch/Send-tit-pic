@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Astha 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe4e1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 20; /* Keep it above the teddy */
+        }
+
+        #main-gif, #success-gif {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            /* No absolute positioning here so it starts in the right place */
+        }
+
+        .teddy {
+            position: fixed;
+            bottom: -20px;
+            right: -10px;
+            width: 150px;
+            z-index: 5;
+            transform: rotate(-10deg);
+            animation: peek 3s ease-in-out infinite;
+            pointer-events: none; /* So it doesn't block clicks */
+        }
+
+        @keyframes peek {
+            0%, 100% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-20px) rotate(-10deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://png.pngtree.com/png-vector/20231230/ourmid/pngtree-cute-teddy-bear-peeking-out-png-image_11389251.png" class="teddy" alt="Teddy Bear">
+
+    <div class="container">
+        <div id="proposal-ui">
+            <img id="main-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4Zmt6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v4aO4WR77E5526K4Xf/giphy.gif">
+            <h1>Astha, will you be my Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+            <p style="color: #999; font-size: 12px; margin-top: 15px;">"No" seems a bit shy 😉</p>
+        </div>
+
+        <div id="success-ui" class="hidden">
+            <img id="success-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHYyMDR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/kyLYXonQpkUsmsLKM9/giphy.gif">
+            <h1>YAY! 🎇💖</h1>
+            <p>Can't wait for our date, Astha!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.querySelector('#noBtn');
+        const yesBtn = document.querySelector('#yesBtn');
+        const proposalUI = document.querySelector('#proposal-ui');
+        const successUI = document.querySelector('#success-ui');
+
+        // Logic for "No" button to jump away
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; // Changes to fixed only when hovered
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Touch event for mobile support
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Logic for "Yes" button
+        yesBtn.addEventListener('click', () => {
+            proposalUI.classList.add('hidden');
+            successUI.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
